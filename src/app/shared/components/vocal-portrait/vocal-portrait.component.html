@@ -1,0 +1,24 @@
+<div class="overlay" (click)="close.emit()">
+  <div class="card" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="close.emit()" aria-label="Close portrait">✕</button>
+
+    <h2 class="title">Vocal Portrait</h2>
+
+    <canvas #rosetteCanvas class="rosette"></canvas>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Range</span>
+        <span class="stat-value">{{ lowestNote }} → {{ highestNote }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Most sung</span>
+        <span class="stat-value">{{ mostUsedNote }} — {{ mostUsedPercent }}%</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Distinct notes</span>
+        <span class="stat-value">{{ stats.totalDistinctNotes }}</span>
+      </div>
+    </div>
+  </div>
+</div>

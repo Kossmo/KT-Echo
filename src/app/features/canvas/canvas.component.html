@@ -1,0 +1,9 @@
+<canvas #canvasEl class="voice-canvas"></canvas>
+
+<app-scale-selector />
+
+@if (showPortrait()) {
+  <app-vocal-portrait (close)="onClosePortrait()" />
+}
+
+<app-mode-nav (openPortrait)="showPortrait.set(true)" />
